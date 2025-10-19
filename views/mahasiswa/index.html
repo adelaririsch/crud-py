@@ -1,0 +1,10 @@
+<h1>Daftar Mahasiswa</h1>
+<a href="{{ url_for('mahasiswa_create') }}">Tambah Mahasiswa</a>
+<ul>
+    {% for m in mahasiswa %}
+    <li>{{ m.nama }} - {{ m.jurusan }}
+        [<a href="{{ url_for('mahasiswa_edit', id=m.id) }}">Edit</a>]
+        [<a href="{{ url_for('mahasiswa_delete', id=m.id) }}">Hapus</a>]
+    </li>
+    {% endfor %}
+</ul>
